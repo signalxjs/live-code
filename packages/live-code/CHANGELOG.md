@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The built-in playground** ([#101](https://github.com/signalxjs/live-code/issues/101)):
+  - It creates one editor. The first opening used to create two in the same place, and Monaco logged `Element already has context attribute`.
+  - Closing a playground opened from `LiveCodeWindow` now disposes its editor and removes its listeners. Closing any playground while Monaco is still loading no longer leaves an editor behind.
+  - Opened from `LiveCodeWindow`, it now brings its styles, as it does from the other places.
+  - If you render `LiveCodeModal` yourself, unmount it in `onClose` (`render(null, modalRoot)`) before you remove its element.
+
 ## [0.9.2] - 2026-12-23
 
 ### Changed

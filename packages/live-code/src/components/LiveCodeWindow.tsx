@@ -1,6 +1,7 @@
 import { component, signal, render, type Define } from 'sigx';
 import { LiveCodeModal } from './LiveCodeModal';
 import { initAllRuntimes, isRuntimeInitialized } from '../runtime';
+import { injectStyles } from '../utils/modal-styles';
 
 export type LiveCodeWindowProps = 
     & Define.Prop<'code', string>
@@ -37,6 +38,8 @@ export const LiveCodeWindow = component<LiveCodeWindowProps>(({ props, slots }) 
             initAllRuntimes();
         }
         
+        injectStyles();
+        
         // Create modal container
         modalRoot = document.createElement('div');
         modalRoot.id = `live-code-window-modal-${++modalCounter}`;
@@ -44,6 +47,8 @@ export const LiveCodeWindow = component<LiveCodeWindowProps>(({ props, slots }) 
         
         const handleClose = () => {
             if (modalRoot) {
+                // Unmount first, so that the modal disposes its editor.
+                render(null as any, modalRoot);
                 modalRoot.remove();
                 modalRoot = null;
             }

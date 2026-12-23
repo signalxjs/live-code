@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Dependency refresh: `sucrase` `^3.35.0` → `^3.35.1`, built with TypeScript 7, and tested against Shiki 4 themes and grammars. Peer ranges are unchanged.
+
 ## [0.9.0] - 2026-09-19
 
 ### Changed

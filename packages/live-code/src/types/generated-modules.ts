@@ -4,7 +4,7 @@
  * Monaco Editor type definitions for SignalX packages.
  * Generated using dts-bundle-generator from actual source files.
  * 
- * Generated: 2026-12-23T13:08:35.741Z
+ * Generated: 2026-12-23T18:31:11.318Z
  * 
  * To regenerate: pnpm run generate:types
  */
@@ -4979,8 +4979,8 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
      * <ThemeConfigurator />
      *
      * // With two-way model binding
-     * const config = signal(DEFAULT_THEME_CONFIG);
-     * <ThemeConfigurator model={config} onChange={(c) => console.log(c)} />
+     * const state = signal({ config: cloneThemeConfig(DEFAULT_THEME_CONFIG) });
+     * <ThemeConfigurator model={() => state.config} onChange={(c) => console.log(c)} />
      *
      * // With persistence
      * <ThemeConfigurator persistKey="my-theme-config" />
@@ -5006,7 +5006,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	model?: import("sigx").Model<ThemeConfigData> | import("sigx").ModelBinding<ThemeConfigData> | (() => ThemeConfigData) | undefined;
     } & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		model?: import("sigx").Model<ThemeConfigData> | undefined;
@@ -5024,6 +5024,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		model?: import("sigx").Model<ThemeConfigData> | undefined;
     		baseTheme?: string | undefined;
@@ -5176,7 +5181,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
      * @example
      * \`\`\`tsx
      * const enabled = signal(false);
-     * <Toggle model={enabled} label="Enable notifications" color="primary" />
+     * <Toggle model={() => enabled.value} label="Enable notifications" color="primary" />
      * \`\`\`
      */
     export declare const Toggle: import("sigx").ComponentFactory<ToggleProps, void, {}>;
@@ -5189,7 +5194,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
      * @example
      * \`\`\`tsx
      * const agreed = signal(false);
-     * <Checkbox model={agreed} label="I agree to the terms" color="primary" />
+     * <Checkbox model={() => agreed.value} label="I agree to the terms" color="primary" />
      * \`\`\`
      */
     export declare const Checkbox: import("sigx").ComponentFactory<CheckboxProps, void, {}>;
@@ -5204,7 +5209,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
      * @example Using compound pattern (recommended):
      * \`\`\`tsx
      * const color = signal("red");
-     * <Radio model={color} name="color">
+     * <Radio model={() => color.value} name="color">
      *   <Radio.Item value="red" label="Red" />
      *   <Radio.Item value="blue" label="Blue" />
      * </Radio>
@@ -5234,7 +5239,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	model?: import("sigx").Model<string> | import("sigx").ModelBinding<string> | (() => string) | undefined;
     } & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		model?: import("sigx").Model<string> | undefined;
@@ -5250,6 +5255,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		model?: import("sigx").Model<string> | undefined;
     		change?: import("sigx").EventDefinition<string> | undefined;
@@ -5278,7 +5288,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
      * @example
      * \`\`\`tsx
      * const volume = signal(50);
-     * <Range model={volume} min={0} max={100} step={1} color="primary" />
+     * <Range model={() => volume.value} min={0} max={100} step={1} color="primary" />
      * \`\`\`
      */
     declare const Range\$1: import("sigx").ComponentFactory<RangeProps, void, {}>;
@@ -5292,7 +5302,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		class?: string | undefined;
@@ -5301,6 +5311,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		class?: string | undefined;
     	};
@@ -5485,7 +5500,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		background?: BackgroundColor | undefined;
@@ -5506,6 +5521,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		background?: BackgroundColor | undefined;
     		bgColor?: string | undefined;
@@ -5625,7 +5645,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		background?: BackgroundColor | undefined;
@@ -5645,6 +5665,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		background?: BackgroundColor | undefined;
     		bgImage?: string | undefined;
@@ -5713,7 +5738,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		background?: BackgroundColor | undefined;
@@ -5730,6 +5755,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		background?: BackgroundColor | undefined;
     		class?: string | undefined;
@@ -5788,7 +5818,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		class?: string | undefined;
@@ -5799,6 +5829,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		class?: string | undefined;
     		end?: boolean | undefined;
@@ -5936,7 +5971,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		center?: boolean | undefined;
@@ -5950,6 +5985,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		center?: boolean | undefined;
     		class?: string | undefined;
@@ -6043,7 +6083,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	model?: import("sigx").Model<boolean> | import("sigx").ModelBinding<boolean> | (() => boolean) | undefined;
     } & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		model?: import("sigx").Model<boolean> | undefined;
@@ -6062,6 +6102,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		model?: import("sigx").Model<boolean> | undefined;
     		align?: ModalAlign | undefined;
@@ -6177,7 +6222,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		class?: string | undefined;
@@ -6190,6 +6235,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		class?: string | undefined;
     		color?: TooltipColor | undefined;
@@ -6223,7 +6273,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
      *
      * @example Using items array:
      * \`\`\`tsx
-     * <Accordion items={items} model:activeId={activeId} variant="arrow" />
+     * <Accordion items={items} model:activeId={() => activeId.value} variant="arrow" />
      * \`\`\`
      *
      * @example Using compound pattern:
@@ -6251,7 +6301,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	"model:activeId"?: import("sigx").Model<string> | import("sigx").ModelBinding<string> | (() => string) | undefined;
     } & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		activeId?: import("sigx").Model<string> | undefined;
@@ -6266,6 +6316,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		activeId?: import("sigx").Model<string> | undefined;
     		change?: import("sigx").EventDefinition<string> | undefined;
@@ -6322,20 +6377,20 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
      * const rating = signal(3);
      *
      * // Basic rating with model binding
-     * <Rating model={rating} max={5} mask="star" color="warning" />
+     * <Rating model={() => rating.value} max={5} mask="star" color="warning" />
      *
      * // Read-only rating
-     * <Rating model={rating} readOnly />
+     * <Rating model={() => rating.value} readOnly />
      *
      * // Half-star rating
-     * <Rating model={rating} half max={5} color="primary" />
+     * <Rating model={() => rating.value} half max={5} color="primary" />
      *
      * // Heart-shaped rating
-     * <Rating model={rating} mask="heart" color="error" />
+     * <Rating model={() => rating.value} mask="heart" color="error" />
      *
      * // With change event
      * <Rating
-     *   model={rating}
+     *   model={() => rating.value}
      *   onChange={(value) => console.log('New rating:', value)}
      * />
      * \`\`\`
@@ -6396,7 +6451,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	model?: import("sigx").Model<string> | import("sigx").ModelBinding<string> | (() => string) | undefined;
     } & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		model?: import("sigx").Model<string> | undefined;
@@ -6410,6 +6465,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		model?: import("sigx").Model<string> | undefined;
     		change?: import("sigx").EventDefinition<string> | undefined;
@@ -6447,7 +6507,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		class?: string | undefined;
@@ -6460,6 +6520,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		class?: string | undefined;
     		compact?: boolean | undefined;
@@ -6580,7 +6645,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		class?: string | undefined;
@@ -6589,6 +6654,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		class?: string | undefined;
     	};
@@ -6628,7 +6698,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	model?: import("sigx").Model<boolean> | import("sigx").ModelBinding<boolean> | (() => boolean) | undefined;
     } & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		model?: import("sigx").Model<boolean> | undefined;
@@ -6642,6 +6712,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		model?: import("sigx").Model<boolean> | undefined;
     		active?: boolean | undefined;
@@ -6679,7 +6754,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		class?: string | undefined;
@@ -6688,6 +6763,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		class?: string | undefined;
     	};
@@ -6773,7 +6853,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	model?: import("sigx").Model<string> | import("sigx").ModelBinding<string> | (() => string) | undefined;
     } & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		model?: import("sigx").Model<string> | undefined;
@@ -6789,6 +6869,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		model?: import("sigx").Model<string> | undefined;
     		background?: BackgroundColor | undefined;
@@ -6859,7 +6944,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
      * \`\`\`tsx
      * const open = signal(false);
      * <Drawer
-     *   model={open}
+     *   model={() => open.value}
      *   slots={{
      *     side: () => <Menu items={navItems} />
      *   }}
@@ -6962,7 +7047,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		class?: string | undefined;
@@ -6975,6 +7060,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		class?: string | undefined;
     		pinCols?: boolean | undefined;
@@ -7045,6 +7135,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}, AvatarProps, void, {}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		alt?: string | undefined;
     		class?: string | undefined;
@@ -7089,7 +7184,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}> | undefined;
     } & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     	ref?: import("sigx").Ref<void> | undefined;
-    	children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    	children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     }) => import("sigx").JSXElement) & {
     	__setup: import("sigx").SetupFn<{
     		background?: BackgroundColor | undefined;
@@ -7107,6 +7202,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     	}>;
     	__name?: string;
     	__islandId?: string;
+    	__resumeId?: string;
+    	__resumeMode?: string;
+    	__resumeQrls?: string[];
+    	__defer?: boolean;
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	__props: {
     		background?: BackgroundColor | undefined;
     		class?: string | undefined;
@@ -7133,7 +7233,7 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     		}> | undefined;
     	} & {} & JSX.IntrinsicAttributes & import("sigx").ComponentAttributeExtensions & {
     		ref?: import("sigx").Ref<void> | undefined;
-    		children?: readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (readonly (/*elided*/ any | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined)[] | (() => import("sigx").JSXElement | import("sigx").JSXElement[] | null) | import("sigx").JSXElement | undefined;
+    		children?: import("sigx").SlotContent<() => import("sigx").JSXElement | import("sigx").JSXElement[] | null>;
     	}) => import("sigx").JSXElement) & {
     		__setup: import("sigx").SetupFn<{
     			class?: string | undefined;
@@ -7142,6 +7242,11 @@ export const daisyuiModuleTypes = `declare module "@sigx/daisyui" {
     		}>;
     		__name?: string;
     		__islandId?: string;
+    		__resumeId?: string;
+    		__resumeMode?: string;
+    		__resumeQrls?: string[];
+    		__defer?: boolean;
+    		__ssr?: (props: Record<string, any>, w: any) => boolean;
     		__props: {
     			class?: string | undefined;
     		};

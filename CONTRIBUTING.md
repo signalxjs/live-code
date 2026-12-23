@@ -16,7 +16,9 @@ pnpm install
 pnpm build
 ```
 
-`pnpm build` regenerates `packages/live-code/src/types/generated-modules.ts` (sigx ambient types consumed by the in-browser Monaco editor) and produces the library bundle under `packages/live-code/dist/`.
+`pnpm build` produces the library bundle under `packages/live-code/dist/`.
+
+`packages/live-code/src/types/package-types.ts` holds the type declarations of the installed SignalX packages, for the in-browser editor. After changing the version of one of them, run `pnpm generate:types` and commit the result; CI runs `pnpm verify:types`.
 
 ## Common tasks
 

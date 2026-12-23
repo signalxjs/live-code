@@ -165,6 +165,8 @@ pnpm lint         # oxlint
 pnpm lint:fix     
 pnpm size         # size-limit bundle-size check
 pnpm verify:pack  # verify npm pack output is sane
+pnpm generate:types  # rewrite the editor's types from the installed SignalX packages
+pnpm verify:types    # fail when those committed types are out of date
 ```
 
 To run a package script: `pnpm --filter <package-name> <script>`.

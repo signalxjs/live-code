@@ -76,6 +76,7 @@ jobs:
       # fails, the core release introduced a breaking change this repo must
       # migrate by hand — the job fails loudly instead of opening a red PR.
       - run: pnpm install --no-frozen-lockfile
+      - run: pnpm generate:types
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
@@ -110,3 +111,4 @@ jobs:
           add-paths: |
             pnpm-workspace.yaml
             pnpm-lock.yaml
+            packages/live-code/src/types/package-types.ts

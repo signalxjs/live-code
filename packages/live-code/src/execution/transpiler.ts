@@ -1,5 +1,5 @@
 import { transform } from 'sucrase';
-import { ALLOWED_MODULES, MODULE_GLOBALS, type AllowedModule } from '../types/generated-modules';
+import { ALLOWED_MODULES, MODULE_GLOBALS, type AllowedModule } from '../types/modules';
 
 /** Transpile TSX code to JavaScript */
 export function transpileTsx(code: string): string {

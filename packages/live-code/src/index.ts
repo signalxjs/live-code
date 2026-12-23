@@ -65,4 +65,4 @@ export {
     type ModuleRegistration
 } from './runtime';
 
-export { ALLOWED_MODULES, MODULE_GLOBALS, type AllowedModule } from './types/generated-modules';
+export { ALLOWED_MODULES, MODULE_GLOBALS, type AllowedModule } from './types/modules';

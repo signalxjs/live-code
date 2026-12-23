@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-23
+
+### Changed
+
+- **`@sigx/daisyui` 0.14 is accepted**, next to 0.13 (`>=0.13.0 <0.15.0`).
+- **`@sigx/monaco-editor` 0.9 and 0.10 are accepted**, next to 0.8 (`>=0.8.0 <0.11.0`). 0.10 brings Monaco 0.58. Its notes ask you to update `shiki` and `@shikijs/*` to 4 too.
+- The playground's completions describe SignalX core 1.1 and `@sigx/daisyui` 0.14. With an older version of either, the editor can offer something your version doesn't have.
+
 ## [0.9.1] - 2026-12-23
 
 ### Fixed

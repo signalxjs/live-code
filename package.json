@@ -16,6 +16,7 @@
         "test:watch": "vitest",
         "build": "pnpm --filter @sigx/live-code run build",
         "generate:types": "pnpm --filter @sigx/live-code run generate:types",
+        "verify:types": "pnpm --filter @sigx/live-code run verify:types",
         "typecheck": "tsc --noEmit",
         "lint": "oxlint packages/live-code/src",
         "lint:fix": "oxlint --fix packages/live-code/src",

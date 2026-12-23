@@ -46,6 +46,11 @@ jobs:
       - name: Verify catalog
         run: pnpm verify:catalog
 
+      # The types the editor gets are committed, and must be those of the
+      # installed packages.
+      - name: Verify types
+        run: pnpm verify:types
+
       - name: Typecheck
         run: pnpm typecheck
 

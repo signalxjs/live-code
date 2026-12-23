@@ -1,5 +1,5 @@
 import * as sigx from 'sigx';
-import { MODULE_GLOBALS, type AllowedModule } from './types/generated-modules';
+import { MODULE_GLOBALS, type AllowedModule } from './types/modules';
 
 /** Module registration with optional ambient types for Monaco IntelliSense. */
 export interface ModuleRegistration {

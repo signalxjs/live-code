@@ -3,7 +3,7 @@
  *
  * Delegates the heavy lifting to `@sigx/monaco-editor` (loader, JSX/TSX
  * handling, Vite plugin, prebundled assets) and only adds live-code-specific
- * setup: the sigx ambient `.d.ts` blobs, the sigx JSX import source, and the
+ * setup: the SignalX packages' types, the sigx JSX import source, and the
  * Shiki themes used by the docs site.
  */
 
@@ -22,16 +22,8 @@ import {
 } from '@sigx/monaco-editor';
 import { applyShikiThemes } from '@sigx/monaco-editor/shiki';
 
-import {
-    sigxTypes,
-    jsxRuntimeTypes,
-    sigxModuleTypes,
-    routerModuleTypes,
-    storeModuleTypes,
-    daisyuiModuleTypes,
-    moduleTypesMap
-} from '../types/generated-modules';
 import { getRegisteredModuleTypes } from '../runtime';
+import { ALLOWED_MODULES } from '../types/modules';
 
 export const SIGX_DARK_THEME = 'github-dark';
 export const SIGX_LIGHT_THEME = 'github-light';
@@ -41,19 +33,23 @@ export type { MonacoLoaderConfig, MonacoNamespace, CreateEditorOptions };
 
 let setupPromise: Promise<MonacoNamespace> | null = null;
 
-function buildExtraLibs() {
-    const libs: Array<{ content: string; filePath: string }> = [
-        { content: jsxRuntimeTypes, filePath: 'node_modules/sigx/jsx-runtime.d.ts' },
-        { content: sigxTypes, filePath: 'sigx.d.ts' },
-        { content: sigxModuleTypes, filePath: 'node_modules/sigx/index.d.ts' },
-        { content: routerModuleTypes, filePath: 'node_modules/@sigx/router/index.d.ts' },
-        { content: storeModuleTypes, filePath: 'node_modules/@sigx/store/index.d.ts' },
-        { content: daisyuiModuleTypes, filePath: 'node_modules/@sigx/daisyui/index.d.ts' }
-    ];
+/** `ts.ModuleDetectionKind.Force`; Monaco doesn't export the enum. */
+const MODULE_DETECTION_FORCE = 3;
+
+/** Where Monaco's TypeScript looks for packages: next to the editors' `file:///` models. */
+const NODE_MODULES = 'file:///node_modules/';
+
+async function buildExtraLibs() {
+    // Large, so it comes with the editor and not with the page.
+    const { packageTypes } = await import('../types/package-types');
+    const libs = Object.entries(packageTypes).map(([path, content]) => ({
+        content,
+        filePath: NODE_MODULES + path
+    }));
 
     for (const [name, content] of Object.entries(getRegisteredModuleTypes())) {
-        if (moduleTypesMap[name as keyof typeof moduleTypesMap]) continue;
-        libs.push({ content, filePath: `node_modules/${name}/index.d.ts` });
+        if ((ALLOWED_MODULES as readonly string[]).includes(name)) continue;
+        libs.push({ content, filePath: `${NODE_MODULES}${name}/index.d.ts` });
     }
 
     return libs;
@@ -65,11 +61,15 @@ export async function loadMonaco(): Promise<MonacoNamespace> {
 
     setupPromise = (async () => {
         configureMonaco({
-            languages: [typescriptLanguagePack({ jsxImportSource: 'sigx' })],
-            extraLibs: buildExtraLibs()
+            languages: [typescriptLanguagePack({
+                jsxImportSource: 'sigx',
+                // Samples run on their own, so the same name in two is no clash.
+                compilerOptions: { moduleDetection: MODULE_DETECTION_FORCE }
+            })]
         });
 
-        const monaco = await baseLoadMonaco();
+        const [monaco, extraLibs] = await Promise.all([baseLoadMonaco(), buildExtraLibs()]);
+        configureMonaco({ extraLibs });
 
         await applyShikiThemes(monaco, {
             themes: [
@@ -96,17 +96,10 @@ export async function loadMonaco(): Promise<MonacoNamespace> {
     return setupPromise;
 }
 
-const EDITOR_DEFAULTS = {
-    theme: SIGX_DARK_THEME,
-    // Syntax errors only: the bundled types have gaps, and would underline
-    // correct samples (#36). monaco-editor ignores this before 0.11.
-    semanticValidation: false
-};
-
 /** Create a Monaco editor with the sigx defaults. Triggers `loadMonaco()` if needed. */
 export async function createEditor(options: CreateEditorOptions): Promise<MonacoEditor> {
     await loadMonaco();
-    return baseCreateEditor({ ...EDITOR_DEFAULTS, ...options });
+    return baseCreateEditor({ theme: SIGX_DARK_THEME, ...options });
 }
 
 export { configureMonacoLoader, isMonacoLoaded, getMonaco };

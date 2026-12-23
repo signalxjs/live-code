@@ -18,6 +18,6 @@ overrides:
 # to a new core minor — `pnpm sync:core X.Y` does exactly that. Consumed via
 # `"catalog:"` in package.json; `pnpm pack` rewrites it to the concrete range.
 catalog:
-  "@sigx/server-renderer": ^1.0.0
-  "@sigx/vite": ^1.0.0
-  sigx: ^1.0.0
+  "@sigx/server-renderer": ^1.1.0
+  "@sigx/vite": ^1.1.0
+  sigx: ^1.1.0

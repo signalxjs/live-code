@@ -11,7 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **The editors show type errors** ([#36](https://github.com/signalxjs/live-code/issues/36)), with `@sigx/monaco-editor` 0.11. Samples that use a prop, value or export that doesn't exist now get red lines, so look through yours. `createEditor({ …, semanticValidation: false })` leaves type errors out of an editor of your own.
 - **The editor knows the real types of `sigx`, `@sigx/router`, `@sigx/store` and `@sigx/daisyui`**: their published declarations, instead of a rebuilt copy that lost attributes and store types. HTML attributes, component props and their values now complete.
-- **Pages with live code load about 53 kB less** (compressed). The types used to be part of every page and now load when an editor opens; they are 92 kB.
+- **Pages with live code load about 53 kB less** (compressed). The types used to be part of every page and now load when an editor opens; they are 92 kB. If they can't be loaded, the editor opens without them, and without type errors.
+
+### Fixed
+
+- When a theme or language file fails to load, opening an editor again tries again. It used to fail until the page was reloaded.
 
 ## [0.9.3] - 2026-12-23
 

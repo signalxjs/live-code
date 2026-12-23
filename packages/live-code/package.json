@@ -80,7 +80,7 @@
         "@sigx/router": ">=0.13.0 <0.14.0",
         "@sigx/store": ">=0.14.0 <0.15.0",
         "shiki": ">=3.7.0",
-        "sigx": "catalog:"
+        "sigx": "^1.0.0"
     },
     "peerDependenciesMeta": {
         "@sigx/router": {

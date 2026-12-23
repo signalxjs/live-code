@@ -4,7 +4,7 @@
  * Monaco Editor type definitions for SignalX packages.
  * Generated using dts-bundle-generator from actual source files.
  * 
- * Generated: 2026-09-18T19:26:47.138Z
+ * Generated: 2026-12-23T13:08:35.741Z
  * 
  * To regenerate: pnpm run generate:types
  */
@@ -1181,12 +1181,14 @@ export const sigxModuleTypes = `declare module "sigx" {
      */
     export declare function isModel(value: unknown): value is Model<unknown>;
     export type VNode = {
-    	type: string | typeof Fragment | typeof Text\$1 | typeof Comment\$1 | Function;
+    	type: string | typeof Fragment | typeof Text\$1 | typeof Comment\$1 | typeof Template | Function;
     	props: Record<string, any>;
     	key: string | number | null;
     	children: VNode[];
     	dom: any | null;
     	text?: string | number;
+    	/** A \`Template\`'s markup: \`strings[i]\`, then \`children[i]\`, then the last string. */
+    	strings?: string[];
     	parent?: VNode | null;
     	cleanup?: () => void;
     };
@@ -1200,6 +1202,11 @@ export const sigxModuleTypes = `declare module "sigx" {
     export declare const Fragment: unique symbol;
     declare const Text\$1: unique symbol;
     declare const Comment\$1: unique symbol;
+    /**
+     * Precompiled server markup (\`jsxTemplate\`, ./jsx-precompile.ts): HTML
+     * strings with child vnodes between them. Only the server renderer reads it.
+     */
+    export declare const Template: unique symbol;
     /**
      * Create a JSX element - this is the core function called by TSX transpilation
      */
@@ -1223,6 +1230,8 @@ export const sigxModuleTypes = `declare module "sigx" {
     export type EffectScheduler = (run: () => void) => void;
     export interface EffectOptions {
     	scheduler?: EffectScheduler;
+    	/** @internal What the report of a stopped re-run loop calls the effect. */
+    	label?: string;
     }
     export interface EffectRunner<T = void> {
     	(): T;
@@ -1838,6 +1847,11 @@ export const sigxModuleTypes = `declare module "sigx" {
      * top, because the runtime lets a default slot mix element children with
      * function children freely — and JSX collects multiple children into an array,
      * so \`<C><span/>{(p) => …}</C>\` arrives as one array holding both.
+     *
+     * Must stay exported from the package entry (and so from \`sigx\`): it is
+     * recursive, and where a library's emitted \`.d.ts\` spells a factory's call
+     * signature out (\`compound()\` does that), tsc expands a recursive type it
+     * cannot name and cuts it off with \`any\` (#776).
      */
     export type SlotContent<TFill> = JSXElement | undefined | TFill | readonly SlotContent<TFill>[];
     /**
@@ -2083,6 +2097,24 @@ export const sigxModuleTypes = `declare module "sigx" {
     	__name?: string;
     	/** @internal Stable island identity based on file path (injected by sigxIslandsPlugin) */
     	__islandId?: string;
+    	/**
+    	 * @internal The \`sigxResume()\` transform's stamps (@sigx/resume): the
+    	 * component's resume id, its mode, and its extracted handler symbols.
+    	 * Declared so they are fields of the factory in Velt builds too.
+    	 */
+    	__resumeId?: string;
+    	/** @internal See \`__resumeId\`. */
+    	__resumeMode?: string;
+    	/** @internal See \`__resumeId\`. */
+    	__resumeQrls?: string[];
+    	/** @internal Marks the \`Defer\` component for the server renderer (set in defer.ts) */
+    	__defer?: boolean;
+    	/**
+    	 * @internal The component's SSR writer, attached by \`ssrWriter\` in Velt builds of the server
+    	 * renderer (\`@sigx/server-renderer/server\`'s \`"velt"\` condition). It writes the component's
+    	 * HTML from its props, or returns false to have sigx render it.
+    	 */
+    	__ssr?: (props: Record<string, any>, w: any) => boolean;
     	/** @internal Type brand for props */
     	__props: StripInternalMarkers<TCombined>;
     	/** @internal Type brand for events */
@@ -2464,6 +2496,8 @@ export const sigxModuleTypes = `declare module "sigx" {
     	updated?(el: El, binding: DirectiveBinding<T>): void;
     	/** Called before the element is removed from the DOM */
     	unmounted?(el: El, binding: DirectiveBinding<T>): void;
+    	/** @internal Set by \`defineDirective\`, read by \`isDirective\` */
+    	[__DIRECTIVE__]?: true;
     }
     /**
      * A resolved directive binding stored on a VNode.
@@ -2473,6 +2507,7 @@ export const sigxModuleTypes = `declare module "sigx" {
     	DirectiveDefinition<T, El>,
     	T
     ];
+    declare const __DIRECTIVE__: unique symbol;
     /**
      * Define a directive. This is an identity function that marks the definition
      * for type inference and runtime identification.
@@ -2904,6 +2939,42 @@ export const sigxModuleTypes = `declare module "sigx" {
      * \`\`\`
      */
     export declare function compound<TMain extends AnyComponentFactory, TSub extends Record<string, AnyComponentFactory>>(main: TMain, sub: TSub): TMain & TSub;
+    /** What a precompiled template writes as text (\`jsxEscape\`). */
+    export type JSXText = string | number | boolean | null | undefined;
+    /** Written between two adjacent text nodes, which the HTML parser would merge. */
+    export declare const jsxTextSeparator = "<!--t-->";
+    /** What an element's only child renders as when it is \`true\`, \`false\` or \`null\`. */
+    export declare const jsxSoleEmpty = "";
+    /** Host elements written without an end tag. */
+    export declare const jsxVoidElements = "area base br col embed hr img input link meta param source track wbr";
+    /**
+     * Attributes that need the runtime (a \`ref\`, a two-way model, \`use:\` and
+     * \`client:\` directives, and \`slot\`: a component routes a child to a named
+     * slot by its \`props.slot\` (\`namedSlotFor\`), which a template does not
+     * carry); an element with one is not precompiled and goes through \`jsx()\`.
+     * A name ending in \`:\` is a prefix.
+     */
+    export declare const jsxRuntimeAttributes = "ref model model: modelModifiers use: client: slot";
+    /**
+     * Markup with child vnodes between its strings: \`strings.length === slots.length + 1\`.
+     * The slots are \`any\`: a compiler passes each child as it is written (a vnode
+     * array, a component, \`null\`), as it passes an element's \`children\` prop.
+     */
+    export declare function jsxTemplate(strings: string[], slots: any[]): VNode;
+    /** Markup without slots. */
+    export declare function jsxTemplateString(html: string): VNode;
+    /** A text child: escaped text, or \`<!---->\` for \`true\`, \`false\`, \`null\` and \`undefined\`. */
+    export declare function jsxEscape(value: JSXText): string;
+    /** A string text child, escaped. */
+    export declare function jsxEscapeString(value: string): string;
+    /** One attribute: \` name="value"\`, \` name\`, or nothing (\`renderAttr\`). */
+    export declare function jsxAttr(name: string, value: any): string;
+    /**
+     * An element's only child that is not text: rendered as \`jsx()\` renders an
+     * element's \`children\` prop (\`true\`, \`false\`, \`null\` and \`undefined\` as
+     * nothing, an array as its items).
+     */
+    export declare function jsxSoleChild(value: any): VNode;
     /**
      * Module with default export
      */

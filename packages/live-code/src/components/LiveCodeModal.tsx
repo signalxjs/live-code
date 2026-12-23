@@ -31,7 +31,10 @@ export type LiveCodeModalProps =
  * // Mount when needed, unmount to close
  * const modalRoot = document.createElement('div');
  * document.body.appendChild(modalRoot);
- * render(<LiveCodeModal code={code} onClose={() => modalRoot.remove()} />, modalRoot);
+ * render(<LiveCodeModal code={code} onClose={() => {
+ *     render(null, modalRoot); // unmount: disposes the editor
+ *     modalRoot.remove();
+ * }} />, modalRoot);
  * ```
  */
 export const LiveCodeModal = component<LiveCodeModalProps>(({ props, emit, signal }) => {
@@ -51,6 +54,9 @@ export const LiveCodeModal = component<LiveCodeModalProps>(({ props, emit, signa
     
     // Editor reference
     let editorInstance: MonacoEditor | null = null;
+    /** Set before Monaco has loaded: the container's `ref` runs on every render. */
+    let editorRequested = false;
+    let unmounted = false;
     let runDebounceTimer: number | null = null;
     let offConsole: (() => void) | null = null;
 
@@ -71,6 +77,7 @@ export const LiveCodeModal = component<LiveCodeModalProps>(({ props, emit, signa
 
     // Cleanup on unmount
     onUnmounted(() => {
+        unmounted = true;
         // Stop the console subscription
         if (offConsole) {
             offConsole();
@@ -98,10 +105,11 @@ export const LiveCodeModal = component<LiveCodeModalProps>(({ props, emit, signa
     
     /** Initialize Monaco editor */
     async function initEditor(container: HTMLElement) {
-        if (editorInstance || !container) return;
+        if (editorRequested) return;
+        editorRequested = true;
         
         try {
-            editorInstance = await createEditor({
+            const editor = await createEditor({
                 container,
                 value: state.currentCode,
                 language: props.language ?? 'tsx',
@@ -119,6 +127,12 @@ export const LiveCodeModal = component<LiveCodeModalProps>(({ props, emit, signa
                     }, 500);
                 },
             });
+            if (unmounted) {
+                // Closed while Monaco was loading.
+                editor.dispose();
+                return;
+            }
+            editorInstance = editor;
             state.editorReady = true;
             
             // Auto-run on editor ready
@@ -261,7 +275,7 @@ export const LiveCodeModal = component<LiveCodeModalProps>(({ props, emit, signa
                                 <div 
                                     class="lc-editor-container"
                                     ref={(el: HTMLElement) => {
-                                        if (el && !editorInstance) {
+                                        if (el) {
                                             initEditor(el);
                                         }
                                     }}

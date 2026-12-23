@@ -4,6 +4,12 @@ packages:
 onlyBuiltDependencies:
   - esbuild
 
+# dts-bundle-generator (`generate:types`) calls the TypeScript compiler API,
+# which TypeScript 7 no longer ships. It declares `typescript` as a plain
+# dependency, so pin its own copy to 5.x.
+overrides:
+  'dts-bundle-generator>typescript': ~5.9.3
+
 # Single source of truth for the SignalX core version this repo builds against.
 # `^0.12.0` == `>=0.12.0 <0.13.0` (ONE minor).
 # @sigx/reactivity keeps reactive state in module-local variables, so two physical

@@ -16,7 +16,7 @@
         "test:watch": "vitest",
         "build": "pnpm --filter @sigx/live-code run build",
         "generate:types": "pnpm --filter @sigx/live-code run generate:types",
-        "typecheck": "tsgo --noEmit",
+        "typecheck": "tsc --noEmit",
         "lint": "oxlint packages/live-code/src",
         "lint:fix": "oxlint --fix packages/live-code/src",
         "publish:dry": "node scripts/publish.js --dry-run",
@@ -32,12 +32,11 @@
     },
     "devDependencies": {
         "@size-limit/preset-small-lib": "^11",
-        "@typescript/native-preview": "7.0.0-dev.20260514.1",
-        "happy-dom": "^20.14.5",
-        "oxlint": "^1.63.0",
+        "happy-dom": "^20.14.6",
+        "oxlint": "^1.99.0",
         "size-limit": "^11",
-        "typescript": "^5.9.3",
-        "vitest": "^4.1.5"
+        "typescript": "^7.0.2",
+        "vitest": "^4.1.12"
     },
     "keywords": [
         "sigx",

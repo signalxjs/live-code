@@ -32,7 +32,7 @@
         "!src/**/*.spec.tsx"
     ],
     "scripts": {
-        "build": "tsx scripts/generate-types.ts && vite build && tsgo --emitDeclarationOnly",
+        "build": "tsx scripts/generate-types.ts && vite build && tsc --emitDeclarationOnly",
         "dev": "vite build --watch",
         "generate:types": "tsx scripts/generate-types.ts"
     },
@@ -54,21 +54,21 @@
         "url": "https://github.com/signalxjs/live-code/issues"
     },
     "dependencies": {
-        "sucrase": "^3.35.0"
+        "sucrase": "^3.35.1"
     },
     "devDependencies": {
-        "@shikijs/langs": "^3.21.0",
-        "@shikijs/monaco": "^3.7.0",
-        "@shikijs/themes": "^3.21.0",
+        "@shikijs/langs": "^4.8.2",
+        "@shikijs/monaco": "^4.8.2",
+        "@shikijs/themes": "^4.8.2",
         "@sigx/monaco-editor": "^0.8.0",
         "@sigx/vite": "catalog:",
-        "@types/node": "^22.19.1",
+        "@types/node": "^26.6.12",
         "dts-bundle-generator": "^9.5.1",
-        "shiki": "^3.7.0",
+        "shiki": "^4.8.2",
         "sigx": "catalog:",
-        "tsx": "^4.19.0",
-        "typescript": "^5.9.3",
-        "vite": "^8.0.3"
+        "tsx": "^4.23.16",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.5"
     },
     "peerDependencies": {
         "@shikijs/langs": ">=3.7.0",

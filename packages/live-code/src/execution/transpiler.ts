@@ -309,6 +309,12 @@ function __formatValue__(value, depth = 0) {
     return String(value);
 }
 
+// sigx reports on hydrating the host page with a "[Hydrate]" prefix (after a
+// "%c" when styled). That is never this block's output.
+function __isHydrationLog__(args) {
+    return typeof args[0] === 'string' && /^(%c)?\\[Hydrate\\]/.test(args[0]);
+}
+
 // Only intercept console methods once (store original methods on first run)
 // Use window.console explicitly to avoid conflict with scoped console shadow
 if (!__consoleStore__.originalConsole) {
@@ -322,7 +328,7 @@ if (!__consoleStore__.originalConsole) {
     window.console.log = (...args) => {
         __consoleStore__.originalConsole.log(...args);
         const cid = __consoleStore__.currentContainerId;
-        if (cid && __consoleStore__.logs[cid]) {
+        if (cid && __consoleStore__.logs[cid] && !__isHydrationLog__(args)) {
             __consoleStore__.logs[cid].push({ type: 'log', args: args.map(a => __formatValue__(a)) });
             __notifyConsole__(cid);
         }
@@ -330,7 +336,7 @@ if (!__consoleStore__.originalConsole) {
     window.console.info = (...args) => {
         __consoleStore__.originalConsole.info(...args);
         const cid = __consoleStore__.currentContainerId;
-        if (cid && __consoleStore__.logs[cid]) {
+        if (cid && __consoleStore__.logs[cid] && !__isHydrationLog__(args)) {
             __consoleStore__.logs[cid].push({ type: 'info', args: args.map(a => __formatValue__(a)) });
             __notifyConsole__(cid);
         }
@@ -338,7 +344,7 @@ if (!__consoleStore__.originalConsole) {
     window.console.warn = (...args) => {
         __consoleStore__.originalConsole.warn(...args);
         const cid = __consoleStore__.currentContainerId;
-        if (cid && __consoleStore__.logs[cid]) {
+        if (cid && __consoleStore__.logs[cid] && !__isHydrationLog__(args)) {
             __consoleStore__.logs[cid].push({ type: 'warn', args: args.map(a => __formatValue__(a)) });
             __notifyConsole__(cid);
         }
@@ -346,7 +352,7 @@ if (!__consoleStore__.originalConsole) {
     window.console.error = (...args) => {
         __consoleStore__.originalConsole.error(...args);
         const cid = __consoleStore__.currentContainerId;
-        if (cid && __consoleStore__.logs[cid]) {
+        if (cid && __consoleStore__.logs[cid] && !__isHydrationLog__(args)) {
             __consoleStore__.logs[cid].push({ type: 'error', args: args.map(a => __formatValue__(a)) });
             __notifyConsole__(cid);
         }

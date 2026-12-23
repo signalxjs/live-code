@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-23
+
+### Changed
+
+- **`@sigx/monaco-editor` 0.11 is accepted**, next to 0.8 to 0.10 (`>=0.8.0 <0.12.0`). With it, live-code's editors underline syntax errors. Type errors stay off for now, because the types bundled for the editor have gaps and would mark correct code ([#36](https://github.com/signalxjs/live-code/issues/36)). `createEditor({ …, semanticValidation: true })` turns them on for an editor of your own.
+
 ### Fixed
 
 - **The built-in playground** ([#101](https://github.com/signalxjs/live-code/issues/101)):

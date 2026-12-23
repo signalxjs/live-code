@@ -48,6 +48,9 @@ export function postprocessColonProps(code: string): string {
     return result;
 }
 
+/** `sigx` exports that {@link getRuntimeInjection} declares for every block. */
+const PROVIDED_BY_RUNTIME = new Set(['jsx', 'jsxs', 'jsxDEV', 'Fragment', 'render', 'defineApp']);
+
 /** 
  * Parse and transform imports to runtime global access.
  * Instead of stripping imports, we transform them to use window globals.
@@ -75,28 +78,29 @@ export function transformImports(code: string): { transformedImports: string; co
         
         const globalName = MODULE_GLOBALS[moduleName];
         if (globalName) {
-            // Filter out type-only imports and 'render' (we provide our own wrapper)
-            // Type-only imports look like: `type Foo` or `type Foo as Bar`
-            const filteredImports = importList
-                .split(',')
-                .map(s => s.trim())
-                .filter(s => {
-                    // Skip empty
-                    if (!s) return false;
-                    // Skip type-only imports (e.g., `type Plugin`, `type Foo as Bar`)
-                    if (s.startsWith('type ')) return false;
-                    // Skip 'render' and 'defineApp' from sigx - we provide our own wrappers
-                    if (moduleName === 'sigx' && (s === 'render' || s.startsWith('render ') || s.includes(' as render'))) return false;
-                    if (moduleName === 'sigx' && (s === 'defineApp' || s.startsWith('defineApp ') || s.includes(' as defineApp'))) return false;
-                    return true;
-                })
-                .join(', ');
-            
-            // Skip if no imports left after filtering
-            if (!filteredImports.trim()) continue;
-            
-            // Handle aliases: `import { x as y }` → destructure with rename
-            transformedParts.push(`const { ${filteredImports} } = window.${globalName};`);
+            const properties: string[] = [];
+            const aliases: string[] = [];
+
+            for (const specifier of importList.split(',').map(s => s.trim())) {
+                // Skip empty and type-only entries (`type Foo`, `type Foo as Bar`)
+                if (!specifier || specifier.startsWith('type ')) continue;
+
+                const [imported, local = imported] = specifier.split(/\s+as\s+/);
+
+                // The runtime injection already declares these (some as scoped
+                // wrappers): declaring one again is a SyntaxError.
+                if (moduleName === 'sigx' && PROVIDED_BY_RUNTIME.has(imported)) {
+                    if (local !== imported) aliases.push(`const ${local} = ${imported};`);
+                    continue;
+                }
+
+                properties.push(local === imported ? imported : `${imported}: ${local}`);
+            }
+
+            if (properties.length > 0) {
+                transformedParts.push(`const { ${properties.join(', ')} } = window.${globalName};`);
+            }
+            transformedParts.push(...aliases);
         } else {
             console.warn(`[Live Code] Unknown module: ${moduleName}. Allowed: ${ALLOWED_MODULES.join(', ')}`);
         }

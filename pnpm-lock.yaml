@@ -8,13 +8,13 @@ catalogs:
   default:
     '@sigx/server-renderer':
       specifier: ^1.1.0
-      version: 1.1.0
+      version: 1.1.3
     '@sigx/vite':
       specifier: ^1.1.0
-      version: 1.1.0
+      version: 1.1.3
     sigx:
       specifier: ^1.1.0
-      version: 1.1.0
+      version: 1.1.3
 
 importers:
 
@@ -42,14 +42,14 @@ importers:
   packages/live-code:
     dependencies:
       '@sigx/daisyui':
-        specifier: '>=0.13.0 <0.15.0'
-        version: 0.14.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))(@sigx/runtime-dom@1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0)))(daisyui@5.5.19)(sigx@1.1.0)(tailwindcss@4.2.4)
+        specifier: '>=0.13.0 <0.16.0'
+        version: 0.15.0(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3))(@sigx/runtime-dom@1.1.3(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3)))(daisyui@5.5.19)(sigx@1.1.3)(tailwindcss@4.2.4)
       '@sigx/router':
         specifier: '>=0.13.0 <0.14.0'
-        version: 0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))(@sigx/runtime-dom@1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0)))(sigx@1.1.0)
+        version: 0.13.0(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3))(@sigx/runtime-dom@1.1.3(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3)))(sigx@1.1.3)
       '@sigx/store':
         specifier: '>=0.14.0 <0.15.0'
-        version: 0.14.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
+        version: 0.14.0(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3))
       sucrase:
         specifier: ^3.35.1
         version: 3.35.1
@@ -64,14 +64,14 @@ importers:
         specifier: ^4.8.2
         version: 4.8.2
       '@sigx/monaco-editor':
-        specifier: ^0.11.0
-        version: 0.11.0(monaco-editor@0.55.1)(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
+        specifier: ^0.11.1
+        version: 0.11.1(monaco-editor@0.55.1)(sigx@1.1.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
       '@sigx/server-renderer':
         specifier: 'catalog:'
-        version: 1.1.0(sigx@1.1.0)
+        version: 1.1.3(sigx@1.1.3)
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
+        version: 1.1.3(@sigx/server-renderer@1.1.3(sigx@1.1.3))(sigx@1.1.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -80,7 +80,7 @@ importers:
         version: 4.8.2
       sigx:
         specifier: 'catalog:'
-        version: 1.1.0
+        version: 1.1.3
       tsx:
         specifier: ^4.23.16
         version: 4.23.16
@@ -682,8 +682,8 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@sigx/daisyui@0.14.0':
-    resolution: {integrity: sha512-jnG1j1xITEt8rGLHIpDF0eZH7y/hTU5ISLV7/EE5VQk9PNHqpx+vX7I7ZS6fQiF6cp2MVPmrnSTp4zR4O2/hMA==}
+  '@sigx/daisyui@0.15.0':
+    resolution: {integrity: sha512-usDIxto+dYBod2IYD0NEspzCIEldIoUtlTqRJtdgNQDL8KTWbGiAEH1E1oGaIEUQnyD9z46b1hqj68pmrnbavA==}
     peerDependencies:
       '@sigx/reactivity': ^1.0.0
       '@sigx/runtime-core': ^1.0.0
@@ -692,8 +692,8 @@ packages:
       sigx: ^1.1.0
       tailwindcss: '>=4.0.0'
 
-  '@sigx/monaco-editor@0.11.0':
-    resolution: {integrity: sha512-hSuidsjnYKfEXgn4x8whR7ExhRnNv93xzuA1ebv+LRIrVuwOv3G4T4FOb81AvPPsZuENLA19NayBqN0Kg09opA==}
+  '@sigx/monaco-editor@0.11.1':
+    resolution: {integrity: sha512-Qpcnx+iuEXXaAo8kgTHOd7CWEUV+vdkIWHXECD+y9a9AMZFhQwl0ZPfxbeKqZR6eoUJETAqy8r/HIo35ANYqmQ==}
     peerDependencies:
       monaco-editor: '>=0.50.0'
       sigx: ^1.0.0
@@ -704,8 +704,8 @@ packages:
       vite:
         optional: true
 
-  '@sigx/reactivity@1.1.0':
-    resolution: {integrity: sha512-JBN50QPlgWahthcDyaajbc0U2Uq1Z0Jjjgg0epohwZRnWtP3gIiW1IUvrbWT2NrnOemkjnlZJKNHFwmebrrKTw==}
+  '@sigx/reactivity@1.1.3':
+    resolution: {integrity: sha512-IQ4N2L0C3ghtUaYoYKNfnNkUrdH8KKNeN3fy65WcnNgCWCFMK65MNI7Ngdr+O1Hl5chgKP8I9GNGg/rmeD5+fQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   '@sigx/router@0.13.0':
@@ -716,26 +716,26 @@ packages:
       '@sigx/runtime-dom': ^1.0.0
       sigx: ^1.0.0
 
-  '@sigx/runtime-core@1.1.0':
-    resolution: {integrity: sha512-LU1KEd6bzMybc6QYLfrzs+7ZC3kkIQuSJ1BTFHXKJ2pw5ZDsAkbJu7t/WuJ0WKeYrJgb/SGpX/NSEcLHPZZ+XQ==}
+  '@sigx/runtime-core@1.1.3':
+    resolution: {integrity: sha512-brBDZT8nCZ6EsSrBTcUFdIiBzBABba2MtUkt6BfKIoDn48ZYI1qs+2QvEfurCeiwYweodxsnc71eD4Uns9t/Gw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      '@sigx/reactivity': ^1.1.0
+      '@sigx/reactivity': ^1.1.3
 
-  '@sigx/runtime-dom@1.1.0':
-    resolution: {integrity: sha512-W+V4mgG9oVcGU+tV55O2qAryAWF/WvMEd+sYQrp4C+sMnVCv48Lo86kfNcONIFOdQ12MBISpExcgpmUXvwkXjw==}
+  '@sigx/runtime-dom@1.1.3':
+    resolution: {integrity: sha512-95n+LeSREoJpqmva/PBxakMEAmzHAb6ZEcovtcexdohqHNlKbrJIeTGZc7vZL3qTnAN0JtoHrmFs71/D2A/lvQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      '@sigx/reactivity': ^1.1.0
-      '@sigx/runtime-core': ^1.1.0
+      '@sigx/reactivity': ^1.1.3
+      '@sigx/runtime-core': ^1.1.3
 
-  '@sigx/serialize@1.1.0':
-    resolution: {integrity: sha512-bX1+Yaxk1y/OJJiUp8c2NDH5VFq7hD4/sviMExmu8L/SwIu72XBBiufPWZdQzB6gW8UlvqOC0cx0hTh1IqP9OA==}
+  '@sigx/serialize@1.1.3':
+    resolution: {integrity: sha512-OGvz6gzeASU44XT0UyRDfnrb0f4jbb1HFX7w+2D6t+kv3h+gThwtLadMeePdm3BiLdJYcMOnKgvkowxkRyf4pw==}
 
-  '@sigx/server-renderer@1.1.0':
-    resolution: {integrity: sha512-vdTXGu4Z+XmKUPn6MBmZARhFImfWb18MPSKVNBd/r64+70c9cjutSSOHF42p78XNRzzB6TqM+gZcu5XBdnbehA==}
+  '@sigx/server-renderer@1.1.3':
+    resolution: {integrity: sha512-mqJ/JsPIQngAV2T0yVqWlvyivsVXmdEPzvi6zm25Zl/Td89Qf276DEmBGNCKzQYppkTXS0U6Kyw/wEfR1xTcUw==}
     peerDependencies:
-      sigx: ^1.1.0
+      sigx: ^1.1.3
 
   '@sigx/store@0.14.0':
     resolution: {integrity: sha512-qhDLL3JWoOZj7Vdot0ZRDHSpBCBs6QgVE3SUMNxNaeCQdTg7R5ybXMxwRrHw44GEXJdz7FL5IU2l/rUnGuFJMw==}
@@ -743,16 +743,16 @@ packages:
       '@sigx/reactivity': ^1.0.0
       '@sigx/runtime-core': ^1.0.0
 
-  '@sigx/vite@1.1.0':
-    resolution: {integrity: sha512-rN0CUmumD9RzRoZd2/oVdcvGo4ZgtgZu+NRtRH67VKL03wNu0IARwt4mXnYEw2NnAXX51Jhqnn6l8j0ckVK+nw==}
+  '@sigx/vite@1.1.3':
+    resolution: {integrity: sha512-zcrbVUweM0aKRcAM0TZ+OCRVixTwZvDPm+2YDNZK+WHIquRidMDW+1zDI6lF19I8pjCUdWfkEinYQDsnOEA12A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
-      '@sigx/resume': ^1.1.0
-      '@sigx/server': ^1.1.0
-      '@sigx/server-renderer': ^1.1.0
-      '@sigx/ssr-islands': ^1.1.0
-      sigx: ^1.1.0
+      '@sigx/resume': ^1.1.3
+      '@sigx/server': ^1.1.3
+      '@sigx/server-renderer': ^1.1.3
+      '@sigx/ssr-islands': ^1.1.3
+      sigx: ^1.1.3
       vite: '>=8.0.0'
     peerDependenciesMeta:
       '@sigx/resume':
@@ -1297,8 +1297,8 @@ packages:
   siginfo@2.0.0:
     resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
 
-  sigx@1.1.0:
-    resolution: {integrity: sha512-xe7qWnavAkH1m9E7T0Y1WynYQOFHVrFT0cnyiAzdCMiVuaGlWqvaykEghPAtSNgSo5YYh44CuhZxdwsrbComrg==}
+  sigx@1.1.3:
+    resolution: {integrity: sha512-BEXbYzIhbFL3Z7F9Q07812eQ3kkDJLAwbz+dKeHeSDwzQ1yDBOQeNVLO1Jix6MOdBu000ENvJF0Lktbo1DscJA==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   size-limit@11.2.0:
@@ -1833,61 +1833,61 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@sigx/daisyui@0.14.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))(@sigx/runtime-dom@1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0)))(daisyui@5.5.19)(sigx@1.1.0)(tailwindcss@4.2.4)':
+  '@sigx/daisyui@0.15.0(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3))(@sigx/runtime-dom@1.1.3(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3)))(daisyui@5.5.19)(sigx@1.1.3)(tailwindcss@4.2.4)':
     dependencies:
-      '@sigx/reactivity': 1.1.0
-      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
-      '@sigx/runtime-dom': 1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
+      '@sigx/reactivity': 1.1.3
+      '@sigx/runtime-core': 1.1.3(@sigx/reactivity@1.1.3)
+      '@sigx/runtime-dom': 1.1.3(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3))
       daisyui: 5.5.19
-      sigx: 1.1.0
+      sigx: 1.1.3
       tailwindcss: 4.2.4
 
-  '@sigx/monaco-editor@0.11.0(monaco-editor@0.55.1)(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))':
+  '@sigx/monaco-editor@0.11.1(monaco-editor@0.55.1)(sigx@1.1.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))':
     dependencies:
-      sigx: 1.1.0
+      sigx: 1.1.3
     optionalDependencies:
       '@shikijs/monaco': 4.8.2
       monaco-editor: 0.55.1
       shiki: 4.8.2
       vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)
 
-  '@sigx/reactivity@1.1.0': {}
+  '@sigx/reactivity@1.1.3': {}
 
-  '@sigx/router@0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))(@sigx/runtime-dom@1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0)))(sigx@1.1.0)':
+  '@sigx/router@0.13.0(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3))(@sigx/runtime-dom@1.1.3(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3)))(sigx@1.1.3)':
     dependencies:
-      '@sigx/reactivity': 1.1.0
-      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
-      '@sigx/runtime-dom': 1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
-      sigx: 1.1.0
+      '@sigx/reactivity': 1.1.3
+      '@sigx/runtime-core': 1.1.3(@sigx/reactivity@1.1.3)
+      '@sigx/runtime-dom': 1.1.3(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3))
+      sigx: 1.1.3
 
-  '@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0)':
+  '@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3)':
     dependencies:
-      '@sigx/reactivity': 1.1.0
-      '@sigx/serialize': 1.1.0
+      '@sigx/reactivity': 1.1.3
+      '@sigx/serialize': 1.1.3
 
-  '@sigx/runtime-dom@1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))':
+  '@sigx/runtime-dom@1.1.3(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3))':
     dependencies:
-      '@sigx/reactivity': 1.1.0
-      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
+      '@sigx/reactivity': 1.1.3
+      '@sigx/runtime-core': 1.1.3(@sigx/reactivity@1.1.3)
 
-  '@sigx/serialize@1.1.0': {}
+  '@sigx/serialize@1.1.3': {}
 
-  '@sigx/server-renderer@1.1.0(sigx@1.1.0)':
+  '@sigx/server-renderer@1.1.3(sigx@1.1.3)':
     dependencies:
-      '@sigx/serialize': 1.1.0
-      sigx: 1.1.0
+      '@sigx/serialize': 1.1.3
+      sigx: 1.1.3
 
-  '@sigx/store@0.14.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))':
+  '@sigx/store@0.14.0(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3))':
     dependencies:
-      '@sigx/reactivity': 1.1.0
-      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
+      '@sigx/reactivity': 1.1.3
+      '@sigx/runtime-core': 1.1.3(@sigx/reactivity@1.1.3)
 
-  '@sigx/vite@1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))':
+  '@sigx/vite@1.1.3(@sigx/server-renderer@1.1.3(sigx@1.1.3))(sigx@1.1.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))':
     dependencies:
-      sigx: 1.1.0
+      sigx: 1.1.3
       vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)
     optionalDependencies:
-      '@sigx/server-renderer': 1.1.0(sigx@1.1.0)
+      '@sigx/server-renderer': 1.1.3(sigx@1.1.3)
 
   '@size-limit/esbuild@11.2.0(size-limit@11.2.0)':
     dependencies:
@@ -2417,11 +2417,11 @@ snapshots:
 
   siginfo@2.0.0: {}
 
-  sigx@1.1.0:
+  sigx@1.1.3:
     dependencies:
-      '@sigx/reactivity': 1.1.0
-      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
-      '@sigx/runtime-dom': 1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
+      '@sigx/reactivity': 1.1.3
+      '@sigx/runtime-core': 1.1.3(@sigx/reactivity@1.1.3)
+      '@sigx/runtime-dom': 1.1.3(@sigx/reactivity@1.1.3)(@sigx/runtime-core@1.1.3(@sigx/reactivity@1.1.3))
 
   size-limit@11.2.0:
     dependencies:

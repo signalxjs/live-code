@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **A preview no longer breaks hydration of the page it is on** ([#93](https://github.com/signalxjs/live-code/issues/93)). A live block in view could start before the app had hydrated its server-rendered markup. Hydration then warned about a mismatch, removed the preview's output, and could throw `Failed to execute 'insertBefore' on 'Node'`. Previews on a server-rendered sigx page now start once the app has hydrated it, or 5 seconds after page load if nothing does. A tab picked before hydration stays picked.
 - sigx's own `[Hydrate]` messages about the host page no longer show up in a block's console pane.
+- **Code-only blocks are no longer executed** ([#95](https://github.com/signalxjs/live-code/issues/95)). A block whose tabs include neither `preview` nor `console` has nowhere to show a result, yet it ran and logged `Failed to run preview` for fragments. "Try Live" on it works as before.
+- A block that imports `Fragment`, `jsx`, `jsxs` or `jsxDEV` from `sigx` no longer fails with `Identifier … has already been declared`, and aliased imports (`signal as s`, `Fragment as F`, `render as mount`) now work ([#95](https://github.com/signalxjs/live-code/issues/95)).
 
 ### Changed
 

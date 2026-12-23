@@ -233,6 +233,16 @@ function blockCode(block: HTMLElement): string | null {
         ?? null;
 }
 
+/**
+ * Whether a block has somewhere to show a run. A code-only block
+ * (`data-tabs="code"`) is for reading: its snippet is often a fragment, so it is
+ * never executed (#95). Markup without `data-tabs` counts as runnable.
+ */
+function isRunnable(block: HTMLElement): boolean {
+    const tabs = block.getAttribute('data-tabs');
+    return tabs === null || tabs.split(',').some((tab) => tab === 'preview' || tab === 'console');
+}
+
 /** Tear down a block's running preview (console subscription + sandbox DOM). */
 function teardownPreview(block: HTMLElement) {
     const active = activePreviews.get(block);
@@ -254,7 +264,7 @@ function teardownPreview(block: HTMLElement) {
 function runPreview(block: HTMLElement): boolean {
     const container = block.querySelector<HTMLElement>('.code-window-preview-container');
     const codeBase64 = blockCode(block);
-    if (!container || !container.id || !codeBase64) return false;
+    if (!isRunnable(block) || !container || !container.id || !codeBase64) return false;
     const containerId = container.id;
 
     // Decode up front — it can throw on a malformed payload — so we bail before
@@ -341,7 +351,7 @@ function getPreviewObserver(): IntersectionObserver {
 /** Attach the run-on-view observer to any not-yet-observed, hydrated blocks. */
 function enhancePreviewBlocks() {
     const blocks = [...document.querySelectorAll<HTMLElement>('[data-live-preview]')]
-        .filter((block) => !observedBlocks.has(block) && !mustWaitForHydration(block));
+        .filter((block) => !observedBlocks.has(block) && isRunnable(block) && !mustWaitForHydration(block));
 
     for (const block of blocks) {
         const tab = earlyTabs.get(block);
@@ -504,6 +514,11 @@ export function initLiveCodeBlocks(options?: PlaygroundConfig) {
             }
         });
     }
+
+    // A page whose blocks are all code-only runs nothing, so there's no runtime
+    // to load up front. A runnable block added later loads it when it runs.
+    const blocks = [...document.querySelectorAll<HTMLElement>('[data-live-preview]')];
+    if (blocks.length > 0 && !blocks.some(isRunnable)) return;
 
     ensureRuntimes().then(enhancePreviewBlocks).catch((err) => {
         console.warn('[live-code] Some runtimes failed to initialize:', err);

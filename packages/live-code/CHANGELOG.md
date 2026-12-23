@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **A preview no longer breaks hydration of the page it is on** ([#93](https://github.com/signalxjs/live-code/issues/93)). A live block in view could start before the app had hydrated its server-rendered markup. Hydration then warned about a mismatch, removed the preview's output, and could throw `Failed to execute 'insertBefore' on 'Node'`. Previews on a server-rendered sigx page now start once the app has hydrated it, or 5 seconds after page load if nothing does. A tab picked before hydration stays picked.
+- sigx's own `[Hydrate]` messages about the host page no longer show up in a block's console pane.
+
 ### Changed
 
 - Dependency refresh: `sucrase` `^3.35.0` → `^3.35.1`, built with TypeScript 7, and tested against Shiki 4 themes and grammars. Peer ranges are unchanged.

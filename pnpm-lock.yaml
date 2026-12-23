@@ -6,6 +6,9 @@ settings:
 
 catalogs:
   default:
+    '@sigx/server-renderer':
+      specifier: ^1.0.0
+      version: 1.0.0
     '@sigx/vite':
       specifier: ^1.0.0
       version: 1.0.0
@@ -66,9 +69,12 @@ importers:
       '@sigx/monaco-editor':
         specifier: ^0.8.0
         version: 0.8.0(monaco-editor@0.55.1)(sigx@1.0.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
+      '@sigx/server-renderer':
+        specifier: 'catalog:'
+        version: 1.0.0(sigx@1.0.0)
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.0(sigx@1.0.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
+        version: 1.0.0(@sigx/server-renderer@1.0.0(sigx@1.0.0))(sigx@1.0.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -755,6 +761,14 @@ packages:
 
   '@sigx/serialize@1.0.0':
     resolution: {integrity: sha512-CC6dqVlAmPZ5j8oBp/tNOGEJET7UftGXa+VQmvf+BK/vKoYuwQlCBCqLdAmeb2xKXz3TMjbNrXPaGnE5bhAC2Q==}
+
+  '@sigx/serialize@1.0.2':
+    resolution: {integrity: sha512-NMV3r485xM/jxgc834NRU9XVRNoHxPbX32QLE+UACKozbivTRZKOXp8IemjTsH+f20EKRnSF/YqEuIX+YhPAaw==}
+
+  '@sigx/server-renderer@1.0.0':
+    resolution: {integrity: sha512-eQBpsAOWJIWrt3sRssi5SjnXCOLo+hmj0S1ZuWQXLOEpu3O/ZvkQvJ93q5kyWsaSzN4HZ9yUZNmwVoOf/kTeUg==}
+    peerDependencies:
+      sigx: ^1.0.0
 
   '@sigx/store@0.14.0':
     resolution: {integrity: sha512-qhDLL3JWoOZj7Vdot0ZRDHSpBCBs6QgVE3SUMNxNaeCQdTg7R5ybXMxwRrHw44GEXJdz7FL5IU2l/rUnGuFJMw==}
@@ -2016,15 +2030,24 @@ snapshots:
 
   '@sigx/serialize@1.0.0': {}
 
+  '@sigx/serialize@1.0.2': {}
+
+  '@sigx/server-renderer@1.0.0(sigx@1.0.0)':
+    dependencies:
+      '@sigx/serialize': 1.0.2
+      sigx: 1.0.0
+
   '@sigx/store@0.14.0(@sigx/reactivity@1.0.0)(@sigx/runtime-core@1.0.0(@sigx/reactivity@1.0.0))':
     dependencies:
       '@sigx/reactivity': 1.0.0
       '@sigx/runtime-core': 1.0.0(@sigx/reactivity@1.0.0)
 
-  '@sigx/vite@1.0.0(sigx@1.0.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))':
+  '@sigx/vite@1.0.0(@sigx/server-renderer@1.0.0(sigx@1.0.0))(sigx@1.0.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))':
     dependencies:
       sigx: 1.0.0
       vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)
+    optionalDependencies:
+      '@sigx/server-renderer': 1.0.0(sigx@1.0.0)
 
   '@size-limit/esbuild@11.2.0(size-limit@11.2.0)':
     dependencies:

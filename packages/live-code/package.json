@@ -61,6 +61,7 @@
         "@shikijs/monaco": "^4.8.2",
         "@shikijs/themes": "^4.8.2",
         "@sigx/monaco-editor": "^0.8.0",
+        "@sigx/server-renderer": "catalog:",
         "@sigx/vite": "catalog:",
         "@types/node": "^26.6.12",
         "dts-bundle-generator": "^9.5.1",

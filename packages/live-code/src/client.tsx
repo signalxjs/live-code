@@ -13,6 +13,10 @@
  *  - clicking a `.code-window-tab` switches the visible pane;
  *  - a `[data-live-preview]` block runs its code into its preview container when
  *    it scrolls into view, streaming console output into the console pane.
+ *
+ * On a page a sigx app hydrates, a preview only starts once that is done: its
+ * output is DOM the server didn't send, and hydration would remove it, warn, or
+ * throw on it (signalxjs/live-code#93).
  */
 
 import { render } from 'sigx';
@@ -95,6 +99,54 @@ function openPlaygroundModal(code: string, language: string, filename: string) {
     );
 }
 
+// --- Waiting for hydration ------------------------------------------------
+
+/** How often to look again while blocks wait for the app to hydrate them. */
+const HYDRATION_POLL_MS = 30;
+
+/**
+ * How long after the page has loaded to keep waiting. Server-rendered markup
+ * that no client app ever hydrates looks the same as markup about to be.
+ */
+const HYDRATION_TIMEOUT_MS = 5000;
+
+let hydrationDeadline: number | null = null;
+let hydrationTimer: ReturnType<typeof setTimeout> | null = null;
+
+/** Tabs picked before the block was hydrated, which resets the panes. */
+const earlyTabs = new WeakMap<HTMLElement, string>();
+
+/**
+ * Whether sigx server-rendered this block and hasn't hydrated it yet. The server
+ * closes each component with a `<!--$c:N-->` comment, so inside SSR output one
+ * follows the block or an ancestor; `hydrate()` (like `render()`) sets `_vnode`
+ * on its container when its walk, which is synchronous, has finished.
+ */
+function isUnhydrated(block: HTMLElement): boolean {
+    let serverRendered = false;
+    for (let el: Element | null = block; el; el = el.parentElement) {
+        if ((el as Element & { _vnode?: unknown })._vnode) return false;
+        for (let node = el.nextSibling; node && !serverRendered; node = node.nextSibling) {
+            serverRendered = node.nodeType === Node.COMMENT_NODE && (node as Comment).data.startsWith('$c:');
+        }
+    }
+    return serverRendered;
+}
+
+/** Whether to leave this block's DOM alone for now, and look again shortly. */
+function mustWaitForHydration(block: HTMLElement): boolean {
+    if (!isUnhydrated(block)) return false;
+    if (hydrationDeadline === null && document.readyState === 'complete') {
+        hydrationDeadline = Date.now() + HYDRATION_TIMEOUT_MS;
+    }
+    if (hydrationDeadline !== null && Date.now() >= hydrationDeadline) return false;
+    hydrationTimer ??= setTimeout(() => {
+        hydrationTimer = null;
+        enhancePreviewBlocks();
+    }, HYDRATION_POLL_MS);
+    return true;
+}
+
 // --- Tab switching --------------------------------------------------------
 
 /** Show the `tab` pane within a live-preview block and mark its button active. */
@@ -135,7 +187,8 @@ function consoleIcon(type: string): string {
 /** Paint console output into the block's console pane and update the tab badge. */
 function renderConsole(block: HTMLElement, logs: ConsoleEntry[]) {
     const pane = block.querySelector('.code-window-console-pane');
-    if (pane) {
+    // Nothing to show and nothing shown: the placeholder is already there.
+    if (pane && (logs.length > 0 || pane.querySelector('.code-window-console-line'))) {
         pane.innerHTML = logs.length === 0
             ? '<div class="code-window-console-empty">No console output</div>'
             : logs.map((log) => {
@@ -285,15 +338,22 @@ function getPreviewObserver(): IntersectionObserver {
     return previewObserver;
 }
 
-/** Attach the run-on-view observer to any not-yet-observed blocks. */
+/** Attach the run-on-view observer to any not-yet-observed, hydrated blocks. */
 function enhancePreviewBlocks() {
-    const blocks = document.querySelectorAll<HTMLElement>('[data-live-preview]');
+    const blocks = [...document.querySelectorAll<HTMLElement>('[data-live-preview]')]
+        .filter((block) => !observedBlocks.has(block) && !mustWaitForHydration(block));
+
+    for (const block of blocks) {
+        const tab = earlyTabs.get(block);
+        if (tab === undefined) continue;
+        earlyTabs.delete(block);
+        switchTab(block, tab);
+    }
 
     // Where IntersectionObserver is unavailable (older engines, some test/SSR
     // shims), don't crash all of live-code — just run every preview eagerly.
     if (typeof IntersectionObserver === 'undefined') {
         for (const block of blocks) {
-            if (observedBlocks.has(block)) continue;
             observedBlocks.add(block);
             // Not ready yet → un-mark so a later scan retries it.
             if (!runPreview(block)) observedBlocks.delete(block);
@@ -303,7 +363,6 @@ function enhancePreviewBlocks() {
 
     const observer = getPreviewObserver();
     for (const block of blocks) {
-        if (observedBlocks.has(block)) continue;
         observedBlocks.add(block);
         observer.observe(block);
     }
@@ -410,7 +469,9 @@ export function initLiveCodeBlocks(options?: PlaygroundConfig) {
                     // a stray `type="submit"`) submit a surrounding form.
                     e.preventDefault();
                     e.stopPropagation();
-                    switchTab(block, tabBtn.getAttribute('data-tab') ?? 'preview');
+                    const tab = tabBtn.getAttribute('data-tab') ?? 'preview';
+                    switchTab(block, tab);
+                    if (!observedBlocks.has(block)) earlyTabs.set(block, tab);
                     return;
                 }
             }

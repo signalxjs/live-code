@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-23
+
 ### Fixed
 
 - **A preview no longer breaks hydration of the page it is on** ([#93](https://github.com/signalxjs/live-code/issues/93)). A live block in view could start before the app had hydrated its server-rendered markup. Hydration then warned about a mismatch, removed the preview's output, and could throw `Failed to execute 'insertBefore' on 'Node'`. Previews on a server-rendered sigx page now start once the app has hydrated it, or 5 seconds after page load if nothing does. A tab picked before hydration stays picked.

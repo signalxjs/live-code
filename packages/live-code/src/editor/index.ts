@@ -96,10 +96,17 @@ export async function loadMonaco(): Promise<MonacoNamespace> {
     return setupPromise;
 }
 
+const EDITOR_DEFAULTS = {
+    theme: SIGX_DARK_THEME,
+    // Syntax errors only: the bundled types have gaps, and would underline
+    // correct samples (#36). monaco-editor ignores this before 0.11.
+    semanticValidation: false
+};
+
 /** Create a Monaco editor with the sigx defaults. Triggers `loadMonaco()` if needed. */
 export async function createEditor(options: CreateEditorOptions): Promise<MonacoEditor> {
     await loadMonaco();
-    return baseCreateEditor({ theme: SIGX_DARK_THEME, ...options });
+    return baseCreateEditor({ ...EDITOR_DEFAULTS, ...options });
 }
 
 export { configureMonacoLoader, isMonacoLoaded, getMonaco };

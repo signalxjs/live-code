@@ -67,8 +67,8 @@ importers:
         specifier: ^4.8.2
         version: 4.8.2
       '@sigx/monaco-editor':
-        specifier: ^0.10.0
-        version: 0.10.0(monaco-editor@0.55.1)(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
+        specifier: ^0.11.0
+        version: 0.11.0(monaco-editor@0.55.1)(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
       '@sigx/server-renderer':
         specifier: 'catalog:'
         version: 1.1.0(sigx@1.1.0)
@@ -698,8 +698,8 @@ packages:
       sigx: ^1.1.0
       tailwindcss: '>=4.0.0'
 
-  '@sigx/monaco-editor@0.10.0':
-    resolution: {integrity: sha512-VUMeYPKBgP8E3zT/UCiVbQ951Czgl3h7PHg+xrgunOLheZ/42+4EkTNob9Dc4hrO6/WfkrC/6Cj0KlvI5UAt5Q==}
+  '@sigx/monaco-editor@0.11.0':
+    resolution: {integrity: sha512-hSuidsjnYKfEXgn4x8whR7ExhRnNv93xzuA1ebv+LRIrVuwOv3G4T4FOb81AvPPsZuENLA19NayBqN0Kg09opA==}
     peerDependencies:
       monaco-editor: '>=0.50.0'
       sigx: ^1.0.0
@@ -1920,7 +1920,7 @@ snapshots:
       sigx: 1.1.0
       tailwindcss: 4.2.4
 
-  '@sigx/monaco-editor@0.10.0(monaco-editor@0.55.1)(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))':
+  '@sigx/monaco-editor@0.11.0(monaco-editor@0.55.1)(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))':
     dependencies:
       sigx: 1.1.0
     optionalDependencies:

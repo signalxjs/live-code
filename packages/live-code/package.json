@@ -58,18 +58,18 @@
         "sucrase": "^3.35.1"
     },
     "devDependencies": {
-        "@shikijs/langs": "^4.8.2",
-        "@shikijs/monaco": "^4.8.2",
-        "@shikijs/themes": "^4.8.2",
+        "@shikijs/langs": "^4.8.3",
+        "@shikijs/monaco": "^4.8.3",
+        "@shikijs/themes": "^4.8.3",
         "@sigx/monaco-editor": "^0.11.1",
         "@sigx/server-renderer": "catalog:",
         "@sigx/vite": "catalog:",
         "@types/node": "^26.6.12",
-        "shiki": "^4.8.2",
+        "shiki": "^4.8.3",
         "sigx": "catalog:",
         "tsx": "^4.23.16",
         "typescript": "^7.0.2",
-        "vite": "^8.4.5"
+        "vite": "^8.4.6"
     },
     "peerDependencies": {
         "@shikijs/langs": ">=3.7.0",

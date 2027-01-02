@@ -10,7 +10,12 @@ export default defineLibConfig({
         // Headless execution + console primitives, exposed via the `./execution` subpath
         'execution/index': 'src/execution/index.ts'
     },
+    // Optional peers, loaded at run time by src/runtime.ts. Bundled, samples would
+    // get a second copy of them beside the app's own.
     external: [
+        '@sigx/router',
+        '@sigx/store',
+        '@sigx/daisyui',
         '@sigx/monaco-editor',
         /^@sigx\/monaco-editor\//,
         /^@shikijs\//,
